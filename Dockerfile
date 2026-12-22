@@ -34,6 +34,7 @@ LABEL org.opencontainers.image.title="furiosa-build-release-lab" \
       org.opencontainers.image.licenses="MIT"
 
 RUN apt-get update \
+    && apt-get install --yes --only-upgrade login passwd \
     && apt-get install --yes --no-install-recommends libstdc++6 \
     && apt-get clean
 
