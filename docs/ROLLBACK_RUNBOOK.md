@@ -56,3 +56,15 @@ report.
 - Missing OCI digest: do not substitute a mutable tag; restore from an approved
   registry backup or rebuild as a new version.
 - Smoke-test failure: keep aliases on the last verified digest and escalate.
+
+## Verification status and scope limits
+
+- Public release `v0.1.0` disaster recovery rehearsal: PASS. The rehearsal
+  downloaded public assets, verified checksums and attestations, validated
+  SPDX structure, and pulled and smoke-tested the image by digest.
+  Evidence: [final rehearsal run 36389229608](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/36389229608).
+- Container alias rollback `apply`: workflow and procedure implemented;
+  evidence of a successful alias change in a deployment environment has not
+  been confirmed.
+- The disaster recovery script does not reinstall wheels or the DEB package.
+  Package installation and consumer testing require separate verification.
