@@ -484,7 +484,20 @@ pyproject.toml        Python build and package metadata
 
 ## Milestone status
 
-Milestones 1-9 are implemented and locally validated. Milestone 10 adds the
-public deployment runbook, independent end-to-end rehearsal, and evidence
-generator. Its checked-in status remains `PENDING LIVE GITHUB REHEARSAL` until
-the repository is public and the generated report contains real GitHub URLs.
+## Milestone status
+
+The public `v0.1.0` immutable release and main branch protection have been
+verified. Final public release rehearsal #3 passed using workflow commit
+`5c80934`; its evidence artifact is
+`final-release-evidence-v0.1.0-36389229608`.
+[View rehearsal run 36389229608](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/36389229608).
+
+The public-asset disaster recovery rehearsal passed checksum, provenance,
+SBOM attestation, SPDX structure, and digest-based container smoke tests.
+The DR script does not reinstall the wheel or DEB or rerun the external
+consumer test.
+
+The rollback `plan` passed after approval by the workflow initiator:
+[run 51105980510](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/51105980510).
+A successful alias-changing `apply` and independent third-party approval
+have not been verified.
