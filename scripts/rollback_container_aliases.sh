@@ -26,7 +26,7 @@ aliases=("$@")
 }
 
 for alias in "${aliases[@]}"; do
-  [[ "${alias}" =~ ^(latest|[0-9]+|[0-9]+\.[0-9]+)$ ]] || {
+  [[ "${alias}" =~ ^(latest|rollback-test|[0-9]+|[0-9]+\.[0-9]+)$ ]] || {
     echo "refusing non-floating alias: ${alias}" >&2
     exit 2
   }
