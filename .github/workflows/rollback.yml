@@ -72,6 +72,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
           TARGET_DIGEST: ${{ inputs.target_digest }}
         run: |
+          set -o pipefail
           read -r -a alias_list <<<"${ALIASES}"
           ./scripts/rollback_container_aliases.sh \
             "${MODE}" "${GITHUB_REPOSITORY}" "${RELEASE_TAG}" \
