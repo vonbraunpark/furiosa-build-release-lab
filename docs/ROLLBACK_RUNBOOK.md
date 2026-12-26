@@ -59,16 +59,20 @@ report.
 
 ## Verification status and scope limits
 
-## Verification status and scope limits
-
 - Public release `v0.1.0` disaster recovery rehearsal: PASS. The rehearsal
   downloaded public assets, verified checksums and attestations, validated
   SPDX structure, and pulled and smoke-tested the image by digest.
   Evidence: [final rehearsal run 36389229608](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/36389229608).
 - Rollback `plan`: PASS after a required environment review approved by the
   workflow initiator. Evidence: [rollback plan run 51105980510](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/51105980510).
-- Container alias rollback `apply`: workflow and procedure implemented;
-  evidence of a successful alias change has not been confirmed. Independent
-  third-party approval has not been verified.
+- Container alias rollback `apply`: PASS for the dedicated `rollback-test`
+  alias in [run 51617486203](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/51617486203).
+  The alias previously resolved to
+  `sha256:2eb806e835dc3f6d6351d1151f14996fa39e2b56b2a18dff5c190e67ce2e3496`
+  and the record reports retargeting to the verified `v0.1.0` digest
+  `sha256:655ecaa650f4fed743a57d11e8bb1de7de10eda43977c0956ca414b54f263316`;
+  a separate registry inspection confirmed the target. The run was approved by
+  its initiator. Independent third-party approval and rollback in a commercial
+  production environment have not been verified.
 - The disaster recovery script does not reinstall wheels or the DEB package
   or rerun the external consumer test. These require separate verification.

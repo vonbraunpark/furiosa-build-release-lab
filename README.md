@@ -484,8 +484,6 @@ pyproject.toml        Python build and package metadata
 
 ## Milestone status
 
-## Milestone status
-
 The public `v0.1.0` immutable release and main branch protection have been
 verified. Final public release rehearsal #3 passed using workflow commit
 `5c80934`; its evidence artifact is
@@ -499,5 +497,9 @@ consumer test.
 
 The rollback `plan` passed after approval by the workflow initiator:
 [run 51105980510](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/51105980510).
-A successful alias-changing `apply` and independent third-party approval
-have not been verified.
+A later [apply run 51617486203](https://github.com/vonbraunpark/furiosa-build-release-lab/actions/runs/51617486203)
+retargeted the dedicated `rollback-test` alias from digest `sha256:2eb806e835dc3f6d6351d1151f14996fa39e2b56b2a18dff5c190e67ce2e3496`
+to the verified `v0.1.0` digest `sha256:655ecaa650f4fed743a57d11e8bb1de7de10eda43977c0956ca414b54f263316`.
+The rollback record and a separate registry inspection confirmed the target.
+The initiator approved the run; independent third-party approval and rollback
+in a commercial production environment have not been verified.
